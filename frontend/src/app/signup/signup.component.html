@@ -1,0 +1,52 @@
+<main class="card">
+  <h1>{{ 'SIGNUP.TITLE' | translate }}</h1>
+  <p class="subtitle">{{ 'SIGNUP.SUBTITLE' | translate }}</p>
+  <form (ngSubmit)="submit()">
+    <label>
+      {{ 'SIGNUP.EMAIL' | translate }}
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        autocomplete="username"
+        placeholder="you@example.com"
+      />
+    </label>
+    <label>
+      {{ 'SIGNUP.PASSWORD' | translate }}
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        autocomplete="new-password"
+        placeholder="••••••••"
+      />
+    </label>
+    <label>
+      {{ 'SIGNUP.PSEUDO' | translate }}
+      <input
+        type="text"
+        name="pseudo"
+        [(ngModel)]="pseudo"
+        autocomplete="nickname"
+        [placeholder]="'SIGNUP.PSEUDO_PLACEHOLDER' | translate"
+      />
+    </label>
+    <label>
+      {{ 'SIGNUP.CODE' | translate }}
+      <input
+        type="password"
+        name="registerSecret"
+        [(ngModel)]="registerSecret"
+        required
+        autocomplete="off"
+        [placeholder]="'SIGNUP.CODE_PLACEHOLDER' | translate"
+      />
+    </label>
+    <button type="submit">{{ 'SIGNUP.SUBMIT' | translate }}</button>
+    <p class="error" *ngIf="error">{{ error | translate }}</p>
+  </form>
+  <p class="alt-action"><a routerLink="/">{{ 'SIGNUP.LOGIN_LINK' | translate }}</a></p>
+</main>

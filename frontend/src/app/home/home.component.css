@@ -1,0 +1,126 @@
+.identity {
+  margin: 0 0 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #eceae4;
+}
+
+.identity form {
+  gap: 0.85rem;
+}
+
+.pseudo {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #16160f;
+}
+
+.link-btn {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #b45309;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+  background: none;
+}
+
+.link-btn:active {
+  transform: none;
+  background: none;
+}
+
+.language-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: #8a8a80;
+}
+
+.lang-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid #e1dfd6;
+  background: #fbfaf7;
+  color: #1c1c1e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  border-color: #b45309;
+}
+
+.lang-btn.active {
+  border-color: #b45309;
+  background: #fff7ed;
+  color: #b45309;
+}
+
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.app-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #e1dfd6;
+  background: #fbfaf7;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+}
+
+.app-link:hover {
+  border-color: #b45309;
+  background: #fff7ed;
+}
+
+.app-link:active {
+  transform: translateY(1px);
+}
+
+.app-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1c1c1e;
+}
+
+.app-description {
+  font-size: 0.8rem;
+  color: #8a8a80;
+}
+
+.logout {
+  margin-top: 1.75rem;
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 9px;
+  border: 1px solid #e1dfd6;
+  background: transparent;
+  color: #8a8a80;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.logout:hover {
+  border-color: #c0362c;
+  color: #c0362c;
+}

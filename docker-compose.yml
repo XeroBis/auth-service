@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: auth
+      POSTGRES_PASSWORD: auth
+      POSTGRES_DB: auth_service
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auth -d auth_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  auth-backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://auth:auth@db:5432/auth_service
+      SECRET_KEY: ${SECRET_KEY}
+      REGISTER_SECRET: ${REGISTER_SECRET}
+      CORS_ORIGINS: http://localhost:4200,http://localhost:4300
+    ports:
+      - "8100:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    ports:
+      - "4300:4200"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - auth-backend
+
+volumes:
+  pgdata:

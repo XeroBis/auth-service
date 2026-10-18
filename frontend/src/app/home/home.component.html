@@ -1,0 +1,58 @@
+<main class="card" *ngIf="loading"></main>
+
+<app-login *ngIf="!loading && !user" (success)="onLoginSuccess()"></app-login>
+
+<main class="card" *ngIf="!loading && user">
+  <h1>{{ 'HOME.WELCOME' | translate }}</h1>
+
+  <div class="identity">
+    <ng-container *ngIf="!editingPseudo">
+      <p class="pseudo">{{ displayName }}</p>
+      <button type="button" class="link-btn" (click)="startEditingPseudo()">{{ 'HOME.CHANGE_PSEUDO' | translate }}</button>
+    </ng-container>
+
+    <form *ngIf="editingPseudo" (ngSubmit)="savePseudo()">
+      <label>
+        {{ 'HOME.PSEUDO' | translate }}
+        <input
+          type="text"
+          name="pseudo"
+          [(ngModel)]="pseudo"
+          autocomplete="nickname"
+          [placeholder]="'HOME.PSEUDO_PLACEHOLDER' | translate"
+        />
+      </label>
+      <p class="error" *ngIf="pseudoError">{{ pseudoError | translate }}</p>
+      <button type="submit" [disabled]="pseudoSaving">{{ 'HOME.SAVE' | translate }}</button>
+      <button type="button" class="link-btn" (click)="cancelEditingPseudo()">{{ 'HOME.CANCEL' | translate }}</button>
+    </form>
+
+    <div class="language-picker">
+      <span>{{ 'HOME.LANGUAGE' | translate }}</span>
+      <button
+        type="button"
+        class="lang-btn"
+        [class.active]="language === 'fr'"
+        [disabled]="languageSaving"
+        (click)="setLanguage('fr')"
+      >Français</button>
+      <button
+        type="button"
+        class="lang-btn"
+        [class.active]="language === 'en'"
+        [disabled]="languageSaving"
+        (click)="setLanguage('en')"
+      >English</button>
+      <p class="error" *ngIf="languageError">{{ languageError | translate }}</p>
+    </div>
+  </div>
+
+  <p class="subtitle">{{ 'HOME.WHERE_TO' | translate }}</p>
+  <div class="app-list">
+    <a class="app-link" *ngFor="let app of apps" [href]="app.url">
+      <span class="app-name">{{ app.name }}</span>
+      <span class="app-description">{{ app.descriptionKey | translate }}</span>
+    </a>
+  </div>
+  <button type="button" class="logout" (click)="logout()">{{ 'HOME.LOGOUT' | translate }}</button>
+</main>
